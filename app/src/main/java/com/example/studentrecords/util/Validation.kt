@@ -1,6 +1,15 @@
 package com.example.studentrecords.util
 
 fun validateStudent(name: String, course: String, yearText: String): String? {
-    // TODO: Member 2 return an error message, or null when valid
+    if (name.isBlank()) {
+        return "Name cannot be empty"
+    }
+    if (course.isBlank()) {
+        return "Course cannot be empty"
+    }
+    val year = yearText.toIntOrNull()
+    if (year == null || (year <= 0)) {
+        return "Please enter a valid year level"
+    }
     return null
 }
